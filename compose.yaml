@@ -1,0 +1,28 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      FRIENDFLIX_ORIGIN: https://${FRIENDFLIX_DOMAIN:?Domain in .env setzen}
+      FRIENDFLIX_DATA: /var/lib/friendflix
+      FRIENDFLIX_PROXY: caddy
+    volumes:
+      - private_data:/var/lib/friendflix
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [app]
+    environment:
+      FRIENDFLIX_DOMAIN: ${FRIENDFLIX_DOMAIN:?Domain in .env setzen}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  private_data:
+  caddy_data:
+  caddy_config:

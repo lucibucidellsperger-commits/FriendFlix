@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: friendflix
+    runtime: python
+    plan: starter
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: python hosting.py
+    healthCheckPath: /
+    disk:
+      name: friendflix-data
+      mountPath: /var/data
+      sizeGB: 5
+    envVars:
+      - key: FRIENDFLIX_DATA
+        value: /var/data
+      - key: PYTHON_VERSION
+        value: 3.13.13

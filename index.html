@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101013">
+<title>FriendFlix – Private Mediathek</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="/" aria-label="FriendFlix Startseite"><span class="mark" aria-hidden="true">▶</span> Friend<span>Flix</span></a>
+<nav id="nav" hidden aria-label="Hauptnavigation">
+<button data-view="library">Mediathek</button><button data-view="albums">Alben</button>
+<button data-view="profiles">Profile</button><button data-view="admin" id="admin-tab" hidden>Verwaltung</button>
+</nav>
+<button id="logout" class="quiet" hidden>Abmelden</button>
+</header>
+<main id="main">
+<p id="notice" role="status" aria-live="polite"></p>
+<section id="auth" hidden class="auth">
+  <div class="auth-art"><div class="film" aria-hidden="true"><span>▶</span></div><h1>Eure Momente.<br>Euer Kino.</h1><p>Fotos und Videos für deinen Freundeskreis.</p></div>
+  <div class="auth-box">
+    <h2 id="auth-heading">Anmelden</h2>
+    <form id="auth-form">
+      <label>Name<input name="name" autocomplete="username" required maxlength="30"></label>
+      <label>Passwort<input name="passwort" type="password" autocomplete="current-password" required maxlength="128"></label>
+      <label id="invite-field" hidden>Einladungscode<input name="einladung" autocomplete="off" maxlength="100"></label>
+      <button class="primary" id="auth-submit">Anmelden</button>
+    </form>
+    <button id="auth-toggle" class="text-button">Mit Einladung registrieren</button>
+  </div>
+</section>
+<section id="library" hidden>
+  <div class="hero">
+    <div><p class="eyebrow">PRIVATE MEDIATHEK</p><h1>Euer Kino.</h1>
+      <p>Alle Fotos und Videos aus eurem Freundeskreis.</p>
+      <button class="primary" id="open-upload">＋ Medium hochladen</button>
+    </div><div class="film" aria-hidden="true"><span>▶</span></div>
+  </div>
+  <div class="section-head"><h2>Entdecken</h2><label class="search">Suche<input id="search" type="search" placeholder="Titel, Name oder Album"></label></div>
+  <div class="filters" id="filters" aria-label="Medienfilter">
+    <button aria-pressed="true" data-filter="all">Alle</button><button aria-pressed="false" data-filter="image">Fotos</button><button aria-pressed="false" data-filter="video">Videos</button>
+  </div>
+  <p id="album-filter" hidden></p><div id="media" class="grid"></div>
+</section>
+<section id="albums" hidden class="page">
+  <h1>Alben</h1>
+  <form id="album-form" class="inline"><label>Albumname<input name="Titel" maxlength="100" required></label><button class="primary">Album erstellen</button></form>
+  <div id="album-list" class="grid"></div>
+</section>
+<section id="profiles" hidden class="page">
+  <h1>Profile</h1>
+  <form id="profile-form" class="panel"><h2>Mein Profil</h2><label>Kurzbeschreibung<textarea name="bio" maxlength="300" rows="3"></textarea></label><button class="primary">Speichern</button></form>
+  <h2>Mitglieder</h2><div id="members" class="grid"></div>
+</section>
+<section id="admin" hidden class="page">
+  <h1>Verwaltung</h1>
+  <section class="panel"><h2>Einladungen</h2><p>Ein Code gilt drei Tage und kann einmal eingelöst werden.</p>
+    <button class="primary" id="create-invite">Einladung erstellen</button>
+    <label id="code-box" hidden>Einladungscode<input id="code" readonly></label>
+    <form id="revoke-form" class="inline"><label>Code zum Zurückziehen<input name="code" maxlength="100" required></label><button>Einladung zurückziehen</button></form>
+  </section>
+  <h2>Konten</h2><div id="accounts" class="stack"></div>
+</section>
+</main>
+<dialog id="upload-dialog" aria-labelledby="upload-heading">
+<div class="dialog-head"><h2 id="upload-heading">Medium hochladen</h2><button type="button" data-close aria-label="Schließen">✕</button></div>
+<form id="upload-form">
+<label>Titel<input name="title" required maxlength="100"></label>
+<label>Album<select name="album"></select></label>
+<label>Datei<input name="file" type="file" required accept="image/jpeg,image/png,image/webp,video/mp4,video/webm"></label>
+<p class="muted">JPEG, PNG, WebP, MP4 oder WebM. Maximal 100 MB.</p>
+<button class="primary">Hochladen</button><p id="upload-status" role="status"></p>
+</form>
+</dialog>
+<dialog id="detail-dialog" class="detail" aria-labelledby="detail-title">
+<div class="dialog-head"><h2 id="detail-title"></h2><button type="button" data-close aria-label="Schließen">✕</button></div>
+<div id="player"></div><p id="detail-byline" class="muted"></p>
+<div id="detail-actions" class="inline wrap"></div>
+<h3>Kommentare</h3><div id="comments" class="stack"></div>
+<form id="comment-form"><label>Dein Kommentar<textarea name="Kommentar" maxlength="1000" rows="2" required></textarea></label><button class="primary">Kommentieren</button></form>
+<p id="detail-status" role="status"></p>
+</dialog>
+</body>
+</html>
